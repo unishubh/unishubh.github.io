@@ -3,6 +3,7 @@ import { Target, DollarSign, ArrowUpRight, Wallet, RefreshCw, HelpCircle, Chevro
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
 
 export default function WealthCalculator() {
   const [targetWealth, setTargetWealth] = useState(1000000); // ₹10 Lakh
@@ -380,6 +381,8 @@ export default function WealthCalculator() {
         rate={`${expectedRate}% p.a.`}
         projectedResult={`Req. SIP: ${formatINR(requiredSip)}/mo`}
       />
+
+      <CalculatorSeoGuide tabId="wealth" />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Layers, ArrowUpRight, Wallet, Award, RefreshCw, HelpCircle, ChevronDown
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
 
 export default function LumpsumCalculator() {
   const [totalInvestment, setTotalInvestment] = useState(25000); // ₹25,000
@@ -372,6 +373,8 @@ export default function LumpsumCalculator() {
         rate={`${expectedReturnRate}% p.a.`}
         projectedResult={`Maturity: ${formatINR(maturityValue)}`}
       />
+
+      <CalculatorSeoGuide tabId="lumpsum" />
     </div>
   );
 }

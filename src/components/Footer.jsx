@@ -40,8 +40,8 @@ export default function Footer({ setActiveTab }) {
             <ul className="space-y-2 text-xs">
               <li>
                 <a
-                  href="index.html"
-                  onClick={(e) => handleLink(e, 'sip', 'index.html')}
+                  href="./"
+                  onClick={(e) => handleLink(e, 'sip', './')}
                   className="hover:text-emerald-600 transition-colors"
                 >
                   SIP Calculator

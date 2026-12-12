@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Exclude legacy classic pages from search indexing
+Disallow: /*_classic.html
+
+Sitemap: https://mutualfundcalculators.com/sitemap.xml

@@ -54,10 +54,10 @@ export default function SipCalculator() {
           <span>Instant SIP Compounding Simulator</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Mutual Fund SIP Calculator
+          Mutual Fund &amp; SIP Calculator
         </h1>
         <p className="text-sm sm:text-base text-slate-500 max-w-2xl">
-          Simulate your systematic investment returns dynamically. Adjust your monthly contribution, target horizon, and expected returns to calculate wealth growth in real time.
+          Calculate mutual fund SIP returns, total invested capital, and compounding wealth growth in real time. Adjust your monthly investment, duration, and expected annual return rate.
         </p>
       </div>
 

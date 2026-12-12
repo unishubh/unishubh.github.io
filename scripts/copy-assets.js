@@ -23,6 +23,12 @@ const filesToCopy = [
   'public/manifest.webmanifest',
   'public/manifest.json',
   'public/sw.js',
+  'public/robots.txt',
+  'public/sitemap.xml',
+  'MFCalc.png',
+  'MFCalc2.png',
+  'niveshala-logo.png',
+  'Top-Rated-Mutual-Fund.jpg',
 ];
 
 const distDir = path.resolve('dist');

@@ -3,6 +3,7 @@ import { Clock, AlertTriangle, TrendingDown, ArrowRight, RefreshCw, HelpCircle, 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
 
 export default function SipDelayCalculator() {
   const [monthlyInvestment, setMonthlyInvestment] = useState(2000);
@@ -433,6 +434,8 @@ export default function SipDelayCalculator() {
         rate={`${expectedReturnRate}% p.a.`}
         projectedResult={`Wealth Lost: ₹${Math.round(costOfDelay).toLocaleString('en-IN')}`}
       />
+
+      <CalculatorSeoGuide tabId="delay" />
     </div>
   );
 }

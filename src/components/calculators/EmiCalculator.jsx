@@ -3,6 +3,7 @@ import { Calculator, CreditCard, PieChart as PieIcon, RefreshCw, HelpCircle, Che
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
 
 export default function EmiCalculator() {
   const [loanAmount, setLoanAmount] = useState(1000000); // ₹10 Lakh
@@ -384,6 +385,8 @@ export default function EmiCalculator() {
         rate={`${interestRate}% p.a.`}
         projectedResult={`EMI: ${formatINR(monthlyEmi)}/mo (Total Int: ${formatCompactINR(totalInterest)})`}
       />
+
+      <CalculatorSeoGuide tabId="emi" />
     </div>
   );
 }

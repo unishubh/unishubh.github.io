@@ -21,7 +21,7 @@ export default function Navbar({ activeTab, setActiveTab, pwaState }) {
   };
 
   const navItems = [
-    { id: 'sip', name: 'SIP', href: 'index.html', icon: TrendingUp },
+    { id: 'sip', name: 'SIP', href: './', icon: TrendingUp },
     { id: 'stepup', name: 'Step-Up', href: 'stepup.html', icon: Sparkles },
     { id: 'delay', name: 'SIP Delay', href: 'delay.html', icon: Clock },
     { id: 'wealth', name: 'Wealth', href: 'wealth.html', icon: DollarSign },
@@ -46,7 +46,7 @@ export default function Navbar({ activeTab, setActiveTab, pwaState }) {
           {/* Brand Logo */}
           <div className="flex items-center space-x-3">
             <a
-              href="index.html"
+              href="./"
               onClick={(e) => handleTabClick(e, navItems[0])}
               className="flex items-center space-x-2.5 group cursor-pointer"
             >

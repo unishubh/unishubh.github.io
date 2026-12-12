@@ -27,6 +27,8 @@ import {
 } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import { SEO_CONFIG } from '../../seo/seoConfig';
 
 export default function StepUpCalculator() {
   const [initialInvestment, setInitialInvestment] = useState(10000); // ₹10,000 / month
@@ -183,24 +185,7 @@ export default function StepUpCalculator() {
 
   const displayedRows = showFullSchedule ? yearlyBreakdown : yearlyBreakdown.slice(0, 5);
 
-  const faqs = [
-    {
-      q: 'What is a Step-Up SIP (Top-Up SIP)?',
-      a: 'A Step-Up SIP (or Top-Up SIP) is a feature that allows you to automatically increase your monthly SIP contribution at predetermined intervals (usually once a year). This aligns your investments with annual salary appraisals and bonuses, accelerating your wealth accumulation exponentially.'
-    },
-    {
-      q: 'Why is Step-Up SIP significantly better than a flat regular SIP?',
-      a: 'In a flat SIP, your investment amount remains constant even as your salary grows, meaning you save a smaller percentage of your income each year while inflation erodes purchasing power. A modest 10% annual step-up typically generates 50% to 100% larger final wealth over a 10-15 year horizon because more capital gets deployed as your earning capacity grows.'
-    },
-    {
-      q: 'Should I choose Percentage Step-Up or Fixed Amount Step-Up?',
-      a: 'Percentage Step-Up (e.g. 10% per year) naturally mirrors career percentage salary hikes and compounding. Fixed Amount Step-Up (e.g. +₹1,000 or +₹2,000 per year) is ideal if you want predictable, fixed rupee increments without rapid escalation in later years.'
-    },
-    {
-      q: 'How is the Step-Up compounding calculated?',
-      a: 'The calculation factors in monthly compounding. In Year 1, your initial monthly SIP is invested. In Year 2, the monthly installment steps up by the selected rate and compounds for the remaining tenure, repeating every year until maturity.'
-    }
-  ];
+  const faqs = SEO_CONFIG.stepup.faqs;
 
   return (
     <div className="space-y-10 animate-fadeIn">
@@ -754,17 +739,21 @@ export default function StepUpCalculator() {
           {faqs.map((faq, idx) => (
             <div key={idx} className="border border-slate-200 rounded-xl overflow-hidden">
               <button
+                type="button"
+                aria-expanded={openFaq === idx}
                 onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
                 className="w-full p-4 text-left font-semibold text-slate-900 flex items-center justify-between hover:bg-slate-50 transition-colors text-sm"
               >
                 <span>{faq.q}</span>
                 <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`} />
               </button>
-              {openFaq === idx && (
-                <div className="p-4 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                  {faq.a}
-                </div>
-              )}
+              <div
+                className={`p-4 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50 ${
+                  openFaq === idx ? 'block' : 'hidden'
+                }`}
+              >
+                {faq.a}
+              </div>
             </div>
           ))}
         </div>
@@ -780,6 +769,8 @@ export default function StepUpCalculator() {
         rate={`${expectedReturnRate}% p.a.`}
         projectedResult={`Step-Up Corpus: ₹${Math.round(maturityValue).toLocaleString('en-IN')} (+₹${Math.round(wealthBonus).toLocaleString('en-IN')} bonus)`}
       />
+
+      <CalculatorSeoGuide tabId="stepup" showFaqs={false} />
     </div>
   );
 }

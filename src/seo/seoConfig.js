@@ -1,0 +1,234 @@
+export const SITE_URL = 'https://mutualfundcalculators.com';
+export const SITE_NAME = 'MutualFund Calculators';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/MFCalc.png`;
+
+export const SEO_CONFIG = {
+  sip: {
+    id: 'sip',
+    file: 'index.html',
+    href: './',
+    navLabel: 'Mutual Fund & SIP Calculator',
+    canonical: `${SITE_URL}/`,
+    title: 'Mutual Fund Calculator & SIP Return Calculator | MutualFund Calculators',
+    description:
+      'Free Mutual Fund Calculator & SIP Return Calculator. Estimate monthly SIP maturity value, compounding wealth gains, rupee-cost averaging, and 5–20 year projections.',
+    keywords:
+      'Mutual Fund Calculator, SIP Calculator, Mutual Fund SIP Return Calculator, Systematic Investment Plan, Compound Interest Calculator, Equity Mutual Funds, Wealth Growth',
+    ogTitle: 'Mutual Fund Calculator & SIP Return Simulator | MutualFund Calculators',
+    ogDescription:
+      'Calculate mutual fund SIP returns, total invested amount, and compounding wealth growth with interactive charts and year-by-year milestones.',
+    appName: 'Mutual Fund & SIP Calculator',
+    faqs: [
+      {
+        q: 'How does a Mutual Fund SIP Calculator work?',
+        a: 'A Mutual Fund SIP Calculator uses the future value of an annuity-due formula M = P × ({[1 + i]^n − 1} / i) × (1 + i), where P is your monthly SIP amount, i is the expected monthly rate of return (annual rate ÷ 12 ÷ 100), and n is the total number of monthly installments.',
+      },
+      {
+        q: 'What is a realistic expected return rate for equity mutual fund SIPs in India?',
+        a: 'Over 7–15+ year horizons, diversified Indian equity mutual funds (large-cap, flexi-cap, or index funds) have historically delivered roughly 10% to 14% annualized returns, though returns are market-linked and never guaranteed. Conservative debt or hybrid funds typically range between 6% and 9%.',
+      },
+      {
+        q: 'What is the difference between a Mutual Fund SIP and a Lumpsum investment?',
+        a: 'An SIP invests a fixed sum every month, leveraging rupee-cost averaging to buy more units during market dips and fewer units at peaks. A lumpsum investment deploys a single bulk amount upfront and works best when investing idle surplus for the long term or via an STP.',
+      },
+      {
+        q: 'Are mutual fund SIP returns taxable in India?',
+        a: 'Yes. Each SIP installment is treated as a separate investment for holding-period calculation. Under current Indian tax rules for equity-oriented mutual funds, gains held over 12 months qualify as Long-Term Capital Gains (LTCG) above the annual exemption limit, while holdings under 12 months incur Short-Term Capital Gains (STCG) tax.',
+      },
+      {
+        q: 'Can I pause, increase, or stop my mutual fund SIP anytime?',
+        a: 'Yes. Open-ended mutual fund SIPs offer complete flexibility—you can pause installments, increase your monthly contribution with a Step-Up SIP, or redeem units anytime without lock-in (except ELSS tax-saver funds, which carry a 3-year lock-in per installment).',
+      },
+      {
+        q: 'How much SIP is needed to build ₹1 Crore in 15 years?',
+        a: 'At an assumed 12% annualized return over 15 years (180 months), a monthly SIP of approximately ₹20,000 can grow to around ₹1 Crore (₹99.91 Lakh, with ₹36 Lakh invested and ₹63.91 Lakh in compounding gains).',
+      },
+    ],
+  },
+  stepup: {
+    id: 'stepup',
+    file: 'stepup.html',
+    href: 'stepup.html',
+    navLabel: 'Step-Up SIP Calculator',
+    canonical: `${SITE_URL}/stepup.html`,
+    title: 'Step-Up SIP Calculator – Top-Up Mutual Fund Calculator | MutualFund Calculators',
+    description:
+      'Calculate mutual fund returns with annual SIP step-up increments (% or ₹). Compare flat SIP vs Step-Up SIP corpus and view a year-by-year growth schedule.',
+    keywords:
+      'Step Up SIP Calculator, Top Up SIP Calculator, Mutual Fund Step Up Calculator, Annual Increment SIP, Salary Hike SIP Planner',
+    ogTitle: 'Step-Up SIP Calculator – Top-Up Mutual Fund SIP Return Planner',
+    ogDescription:
+      'See how increasing your monthly mutual fund SIP by 10% every year multiplies your long-term corpus compared to a flat SIP.',
+    appName: 'Step-Up Mutual Fund SIP Calculator',
+    faqs: [
+      {
+        q: 'What is a Step-Up SIP (Top-Up SIP)?',
+        a: 'A Step-Up SIP (or Top-Up SIP) automatically increases your monthly mutual fund contribution every year by a fixed percentage (e.g. 10%) or fixed amount (e.g. ₹1,000), helping your investments keep pace with annual salary hikes and inflation.',
+      },
+      {
+        q: 'How much difference does a 10% annual Step-Up make?',
+        a: 'Over a 15-to-20-year horizon at 12% p.a., a 10% annual step-up can grow your final corpus by roughly 75% to 100%+ compared to a flat SIP starting at the same monthly amount, without straining your Year-1 budget.',
+      },
+      {
+        q: 'Should I choose percentage step-up or fixed rupee step-up?',
+        a: 'A percentage step-up (8%–15%) scales exponentially alongside salary increments and beats inflation over long horizons, whereas a fixed rupee step-up (e.g. ₹500 or ₹1,000/year) works well if you prefer predictable cash-flow commitments.',
+      },
+      {
+        q: 'Can I modify or stop the step-up instruction later?',
+        a: 'Yes. Most AMCs and investment platforms let you pause, edit, or cancel an active SIP top-up mandate online if your income or financial priorities change.',
+      },
+    ],
+  },
+  delay: {
+    id: 'delay',
+    file: 'delay.html',
+    href: 'delay.html',
+    navLabel: 'SIP Delay Calculator',
+    canonical: `${SITE_URL}/delay.html`,
+    title: 'SIP Delay Calculator – Cost of Delaying Mutual Fund SIP | MutualFund Calculators',
+    description:
+      'Calculate the exact compounding wealth lost by delaying your Mutual Fund SIP by months or years. Compare starting today vs starting later.',
+    keywords:
+      'SIP Delay Calculator, Cost of Delaying SIP, Mutual Fund Delay Calculator, Compounding Loss Calculator',
+    ogTitle: 'SIP Delay Calculator – Cost of Delaying Your Mutual Fund SIP',
+    ogDescription:
+      'Discover how waiting even 1 to 3 years to start a mutual fund SIP impacts your final retirement or wealth corpus.',
+    appName: 'Mutual Fund SIP Delay Calculator',
+    faqs: [
+      {
+        q: 'Why does delaying a mutual fund SIP by just 1–3 years cost so much?',
+        a: 'Compounding generates the largest absolute rupee gains in the final years of your investment tenure. Delaying your start cuts off those highest-earning tail years, so even a small delay dramatically reduces final maturity wealth.',
+      },
+      {
+        q: 'Does the SIP Delay Calculator keep the end date fixed?',
+        a: 'Yes. It compares investing for your full target tenure starting today versus starting after your chosen delay period up to the same target end date.',
+      },
+      {
+        q: 'How can I recover if I started my mutual fund SIP late?',
+        a: 'You can bridge the gap by increasing your monthly SIP amount or using an annual Step-Up SIP (for example, 10%–15% per year) so later contributions compensate for lost compounding years.',
+      },
+    ],
+  },
+  wealth: {
+    id: 'wealth',
+    file: 'wealth.html',
+    href: 'wealth.html',
+    navLabel: 'Wealth Goal Planner',
+    canonical: `${SITE_URL}/wealth.html`,
+    title: 'Wealth Goal SIP Calculator – Target Corpus Planner | MutualFund Calculators',
+    description:
+      'Reverse-calculate the exact monthly SIP needed to reach ₹1 Crore, retirement, home purchase, or child education goals using mutual funds.',
+    keywords:
+      'Wealth Goal Calculator, Target Corpus SIP Calculator, 1 Crore SIP Calculator, Retirement Mutual Fund Planner',
+    ogTitle: 'Wealth Goal SIP Calculator – Target Corpus Planner',
+    ogDescription:
+      'Plan backward from your target corpus (₹50L, ₹1 Cr, ₹5 Cr) to find the monthly mutual fund SIP required to hit your goal on time.',
+    appName: 'Wealth Goal Mutual Fund SIP Planner',
+    faqs: [
+      {
+        q: 'How does the Wealth Goal Calculator determine my required monthly SIP?',
+        a: 'It solves the SIP future value equation in reverse for monthly investment P given your target corpus M, investment tenure in years, and expected annual mutual fund return rate.',
+      },
+      {
+        q: 'Should I adjust my target wealth goal for inflation?',
+        a: 'Yes. For long-term goals like retirement or higher education 10–20 years away, estimate the inflation-adjusted future cost (typically assuming 6%–8% annual inflation) and enter that future value as your target wealth.',
+      },
+      {
+        q: 'What if the required monthly SIP exceeds my current budget?',
+        a: 'You can either extend your investment horizon by a few years, start with what you can afford today and apply an annual Step-Up SIP, or allocate an existing lumpsum toward the goal.',
+      },
+    ],
+  },
+  lumpsum: {
+    id: 'lumpsum',
+    file: 'lumpsum.html',
+    href: 'lumpsum.html',
+    navLabel: 'Lump Sum Calculator',
+    canonical: `${SITE_URL}/lumpsum.html`,
+    title: 'Mutual Fund Lumpsum Calculator – One-Time Return Simulator | MutualFund Calculators',
+    description:
+      'Calculate one-time mutual fund lumpsum maturity value and CAGR gains in real time. Compare lumpsum compounding vs SIP and STP strategies.',
+    keywords:
+      'Lumpsum Calculator, Mutual Fund Lumpsum Calculator, One Time Investment Calculator, Mutual Fund Return Calculator',
+    ogTitle: 'Mutual Fund Lumpsum Calculator – One-Time Investment Simulator',
+    ogDescription:
+      'Estimate future wealth and annualized compounding returns on one-time mutual fund investments in seconds.',
+    appName: 'Mutual Fund Lumpsum Calculator',
+    faqs: [
+      {
+        q: 'What formula does a Mutual Fund Lumpsum Calculator use?',
+        a: 'It uses compound growth: A = P × (1 + r)^t, where P is your one-time principal, r is the expected annual rate of return (as a decimal), and t is the investment duration in years.',
+      },
+      {
+        q: 'When is a lumpsum investment better than an SIP?',
+        a: 'A lumpsum investment is ideal when you have idle surplus cash (such as a bonus, inheritance, or asset sale proceeds), a long horizon of 5+ years, and valuations are reasonable—historically, investing early gives money more time to compound.',
+      },
+      {
+        q: 'How can I reduce timing risk on a large lumpsum mutual fund investment?',
+        a: 'Instead of investing the full amount into equity on a single day, you can park the lump sum in a Liquid or Ultra-Short Duration Debt fund and set up a Systematic Transfer Plan (STP) over 6–12 months into your target equity fund.',
+      },
+    ],
+  },
+  emi: {
+    id: 'emi',
+    file: 'emi.html',
+    href: 'emi.html',
+    navLabel: 'Loan EMI Calculator',
+    canonical: `${SITE_URL}/emi.html`,
+    title: 'Loan EMI Calculator – Home, Car & Personal Loan EMI | MutualFund Calculators',
+    description:
+      'Calculate monthly Loan EMI, total interest payable, and principal-to-interest ratio for home, car, and personal loans with prepayment tips.',
+    keywords:
+      'EMI Calculator, Home Loan EMI Calculator, Car Loan EMI Calculator, Personal Loan EMI, Interest Breakdown Calculator',
+    ogTitle: 'Loan EMI Calculator – Home, Car & Personal Loan Monthly EMI',
+    ogDescription:
+      'Instantly compute monthly loan EMIs, total interest cost, and principal breakdown for home, auto, and personal loans.',
+    appName: 'Loan EMI Calculator',
+    faqs: [
+      {
+        q: 'How is monthly Loan EMI calculated?',
+        a: 'EMI is calculated using the reducing-balance formula E = P × r × (1 + r)^n / [(1 + r)^n − 1], where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the tenure in months.',
+      },
+      {
+        q: 'How can I reduce my total home loan interest burden?',
+        a: 'Making partial principal prepayments early in the tenure—such as paying one extra EMI per year or increasing your EMI by 5% annually—cuts years off your loan tenure and saves substantial interest.',
+      },
+      {
+        q: 'Should I prepay a loan or invest the surplus in a Mutual Fund SIP?',
+        a: 'Compare your post-tax loan interest rate against expected post-tax mutual fund returns and your risk tolerance. If your home loan costs ~8.5% and your horizon is 10+ years, diversified equity SIPs may potentially outpace loan cost, whereas high-interest personal loans (>11%) should usually be cleared first.',
+      },
+    ],
+  },
+  insurance: {
+    id: 'insurance',
+    file: 'hv.html',
+    href: 'hv.html',
+    navLabel: 'Term Insurance (HLV)',
+    canonical: `${SITE_URL}/hv.html`,
+    title: 'Term Life Insurance Calculator (HLV) – Human Life Value | MutualFund Calculators',
+    description:
+      'Calculate how much term life insurance cover your family needs using Human Life Value (HLV), factoring in monthly expenses, inflation, and retirement age.',
+    keywords:
+      'Human Life Value Calculator, HLV Calculator, Term Insurance Calculator, Life Insurance Cover Calculator',
+    ogTitle: 'Term Life Insurance Calculator – Human Life Value (HLV)',
+    ogDescription:
+      'Estimate ideal term life insurance coverage tailored to your household expenses, inflation, and years to retirement.',
+    appName: 'Human Life Value (HLV) Term Insurance Calculator',
+    faqs: [
+      {
+        q: 'What is Human Life Value (HLV) in life insurance?',
+        a: 'Human Life Value (HLV) estimates the total economic support your family would need from today until your retirement age to maintain their standard of living, adjusted for inflation.',
+      },
+      {
+        q: 'Why is pure Term Life Insurance recommended over endowment plans?',
+        a: 'Pure term plans deliver high protection (such as ₹1 Crore to ₹2 Crore+ cover) at a low annual premium, allowing you to separate insurance from wealth creation and invest the saved premium into mutual fund SIPs.',
+      },
+      {
+        q: 'How often should I review my term life cover?',
+        a: 'Reassess your life cover after major milestones such as marriage, having children, taking a home loan, or significant income/expense changes.',
+      },
+    ],
+  },
+};
+
+export const SEO_ROUTES = Object.values(SEO_CONFIG);

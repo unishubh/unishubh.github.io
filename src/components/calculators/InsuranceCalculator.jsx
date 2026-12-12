@@ -3,6 +3,7 @@ import { ShieldCheck, Umbrella, HeartPulse, RefreshCw, HelpCircle, ChevronDown, 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
+import CalculatorSeoGuide from '../CalculatorSeoGuide';
 
 export default function InsuranceCalculator() {
   const [monthlyExpense, setMonthlyExpense] = useState(30000); // ₹30,000
@@ -421,6 +422,8 @@ export default function InsuranceCalculator() {
         rate={`Inflation: ${inflationRate}%`}
         projectedResult={`Cover Needed: ${formatINR(inflatedCover)}`}
       />
+
+      <CalculatorSeoGuide tabId="insurance" />
     </div>
   );
 }
