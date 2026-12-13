@@ -2,12 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const filesToCopy = [
-  'aboutus.html',
-  'contactus.html',
-  'disclaimer-page.html',
   'disclaimer.html',
-  'privacy-policy.html',
-  'terms-and-conditions.html',
   'index_classic.html',
   'delay_classic.html',
   'wealth_classic.html',

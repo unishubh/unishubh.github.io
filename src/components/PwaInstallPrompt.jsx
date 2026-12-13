@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, Share, SquarePlus, X, WifiOff, CheckCircle2, Smartphone } from 'lucide-react';
+import { flushQueuedLeads } from '../services/leadService';
 
 export default function PwaInstallPrompt({ pwaState }) {
   const {
@@ -15,11 +16,19 @@ export default function PwaInstallPrompt({ pwaState }) {
   } = pwaState;
 
   const [justReconnected, setJustReconnected] = useState(false);
+  const wasOfflineRef = useRef(false);
 
-  // Briefly show "Back Online" notification when reconnecting
+  // Only show "Back online" toast and flush queued leads when transitioning offline -> online
   useEffect(() => {
-    if (isOnline) {
+    if (!isOnline) {
+      wasOfflineRef.current = true;
+      setJustReconnected(false);
+      return;
+    }
+    if (wasOfflineRef.current) {
+      wasOfflineRef.current = false;
       setJustReconnected(true);
+      flushQueuedLeads().catch(() => {});
       const timer = setTimeout(() => setJustReconnected(false), 3000);
       return () => clearTimeout(timer);
     }
@@ -113,7 +122,7 @@ export default function PwaInstallPrompt({ pwaState }) {
       {/* 3. iOS Safari "Add to Home Screen" Instructions Modal */}
       {showIOSModal && (
         <div 
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-fadeIn"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-modal-title"
@@ -177,7 +186,7 @@ export default function PwaInstallPrompt({ pwaState }) {
             {/* Done button */}
             <button
               onClick={() => setShowIOSModal(false)}
-              className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-md active:scale-98"
+              className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98]"
             >
               Got it
             </button>

@@ -28,15 +28,18 @@ import {
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
 import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import ShareResultBar from '../ShareResultBar';
 import { SEO_CONFIG } from '../../seo/seoConfig';
+import { readQueryNumber, readQueryString } from '../../utils/formatters';
 
-export default function StepUpCalculator() {
-  const [initialInvestment, setInitialInvestment] = useState(10000); // ₹10,000 / month
-  const [stepUpType, setStepUpType] = useState('percent'); // 'percent' | 'amount'
-  const [stepUpPercent, setStepUpPercent] = useState(10); // 10% per year
-  const [stepUpAmount, setStepUpAmount] = useState(1000); // ₹1,000 / year
-  const [investmentPeriod, setInvestmentPeriod] = useState(10); // 10 Years
-  const [expectedReturnRate, setExpectedReturnRate] = useState(12); // 12% p.a.
+export default function StepUpCalculator({ onOpenSaved }) {
+  const [initialInvestment, setInitialInvestment] = useState(() => readQueryNumber('sip', 10000, 500, 1000000));
+  const [stepUpType, setStepUpType] = useState(() => readQueryString('sut', 'percent'));
+  const [stepUpPercent, setStepUpPercent] = useState(() => readQueryNumber('sup', 10, 1, 50));
+  const [stepUpAmount, setStepUpAmount] = useState(() => readQueryNumber('sua', 1000, 100, 100000));
+  const [investmentPeriod, setInvestmentPeriod] = useState(() => readQueryNumber('yrs', 10, 1, 40));
+  const [expectedReturnRate, setExpectedReturnRate] = useState(() => readQueryNumber('r', 12, 1, 30));
+  const [adjustInflation, setAdjustInflation] = useState(() => readQueryNumber('inf', 0, 0, 1) === 1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showFullSchedule, setShowFullSchedule] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -527,11 +530,28 @@ export default function StepUpCalculator() {
               <span className="text-xs uppercase tracking-wider font-semibold text-emerald-400">
                 Total Corpus with Step-Up
               </span>
-              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                {formatINR(maturityValue)}
+              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+                {formatINR(
+                  adjustInflation
+                    ? maturityValue / Math.pow(1.06, investmentPeriod)
+                    : maturityValue
+                )}
               </div>
-              <div className="text-xs text-slate-300 font-medium pt-1">
-                Total wealth at {expectedReturnRate}% return over {investmentPeriod} years
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 font-medium pt-1">
+                <span>
+                  {adjustInflation
+                    ? `Today's purchasing power (6% inflation) · Nominal: ${formatCompactINR(maturityValue)}`
+                    : `Total wealth at ${expectedReturnRate}% return over ${investmentPeriod} years`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAdjustInflation(!adjustInflation)}
+                  className={`no-print px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${
+                    adjustInflation ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                  }`}
+                >
+                  {adjustInflation ? 'Show Nominal' : 'Adjust 6% Inf.'}
+                </button>
               </div>
             </div>
 
@@ -615,6 +635,27 @@ export default function StepUpCalculator() {
               </div>
             </div>
           </div>
+
+          <ShareResultBar
+            tabId="stepup"
+            calculatorName="Step-Up SIP"
+            queryParams={{
+              sip: initialInvestment,
+              sut: stepUpType,
+              sup: stepUpPercent,
+              sua: stepUpAmount,
+              yrs: investmentPeriod,
+              r: expectedReturnRate,
+              ...(adjustInflation ? { inf: 1 } : {}),
+            }}
+            whatsappText={`My Step-Up SIP Plan: Starting ${formatINR(initialInvestment)}/mo (+${stepUpType === 'percent' ? `${stepUpPercent}%` : formatINR(stepUpAmount)}/yr) for ${investmentPeriod} yrs @ ${expectedReturnRate}% → Corpus: ${formatCompactINR(maturityValue)} (+${formatCompactINR(wealthBonus)} bonus over flat SIP!).`}
+            scenarioData={{
+              inputsSummary: `${formatCompactINR(initialInvestment)}/mo · +${stepUpType === 'percent' ? `${stepUpPercent}%` : formatINR(stepUpAmount)}/yr · ${investmentPeriod}Y`,
+              investedText: formatCompactINR(totalInvested),
+              resultText: formatCompactINR(maturityValue),
+            }}
+            onOpenSaved={onOpenSaved}
+          />
         </div>
       </div>
 

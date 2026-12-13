@@ -1,15 +1,71 @@
 /**
- * Service to transmit customer leads directly to a Google Sheet (Excel)
- * without requiring any custom backend.
+ * Service to transmit customer leads and contact requests directly to Google Sheets
+ * with offline queue persistence when disconnected.
  */
 
-// Replace this URL with your Google Apps Script Webhook URL (see GOOGLE_SHEETS_SETUP.md)
-export const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyHspaozW5Ic0PNV5AmTfVCRwc8D0TIPp42F-U2siG1ZL98ERVNUkwx0S9DTKBLfeWpLA/exec';
+export const GOOGLE_SHEETS_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbyHspaozW5Ic0PNV5AmTfVCRwc8D0TIPp42F-U2siG1ZL98ERVNUkwx0S9DTKBLfeWpLA/exec';
+
+const QUEUE_KEY = 'mfcalc_queued_leads_v1';
+
+function readQueue() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(QUEUE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeQueue(items) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+async function postLeadPayload(payload) {
+  await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8',
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function flushQueuedLeads() {
+  if (typeof window === 'undefined' || !navigator.onLine || !GOOGLE_SHEETS_WEBHOOK_URL) {
+    return 0;
+  }
+  const queue = readQueue();
+  if (queue.length === 0) return 0;
+
+  const remaining = [];
+  let sentCount = 0;
+
+  for (const item of queue) {
+    try {
+      await postLeadPayload(item);
+      sentCount += 1;
+    } catch {
+      remaining.push(item);
+    }
+  }
+
+  writeQueue(remaining);
+  return sentCount;
+}
 
 /**
- * Submit lead data to Google Sheets
+ * Submit lead data to Google Sheets (queues locally when offline)
  * @param {Object} leadData
- * @returns {Promise<{success: boolean, message: string}>}
+ * @returns {Promise<{success: boolean, mode: string, message: string}>}
  */
 export async function submitLeadToGoogleSheet(leadData) {
   const payload = {
@@ -22,49 +78,42 @@ export async function submitLeadToGoogleSheet(leadData) {
     tenure: leadData.tenure || '',
     rate: leadData.rate || '',
     projectedResult: leadData.projectedResult || '',
+    notes: leadData.notes || '',
     pageUrl: typeof window !== 'undefined' ? window.location.href : '',
   };
 
-  console.log('Capturing lead with autocaptured fields:', payload);
-
   if (!GOOGLE_SHEETS_WEBHOOK_URL) {
-    // If webhook URL is not yet configured, log and resolve gracefully
-    console.warn(
-      'Google Sheets Webhook URL is not configured yet. Lead logged locally:',
-      payload
-    );
-    // Simulate slight delay for authentic UX
-    await new Promise((resolve) => setTimeout(resolve, 600));
+    await new Promise((resolve) => setTimeout(resolve, 400));
     return {
       success: true,
       mode: 'mock',
-      message: 'Lead captured successfully!',
+      message: 'Request saved locally in demo mode.',
+    };
+  }
+
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    writeQueue([...readQueue(), payload]);
+    return {
+      success: true,
+      mode: 'queued',
+      message: 'You are offline. Your request has been queued and will sync automatically when you reconnect.',
     };
   }
 
   try {
-    // Using text/plain prevents CORS preflight triggers on Google Apps Script
-    await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-      },
-      body: JSON.stringify(payload),
-    });
-
+    await postLeadPayload(payload);
     return {
       success: true,
       mode: 'live',
-      message: 'Lead saved directly to your Excel/Google Sheet!',
+      message: 'Request submitted successfully!',
     };
   } catch (error) {
-    console.error('Error submitting lead to Google Sheets:', error);
-    // Still return success to user so customer experience is not interrupted
+    console.warn('Webhook request failed; queuing offline:', error);
+    writeQueue([...readQueue(), payload]);
     return {
       success: true,
-      mode: 'fallback',
-      message: 'Request received!',
+      mode: 'queued',
+      message: 'Network interrupted. Your request is saved safely and will sync automatically when back online.',
     };
   }
 }

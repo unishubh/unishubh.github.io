@@ -4,11 +4,13 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
 import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import ShareResultBar from '../ShareResultBar';
+import { readQueryNumber } from '../../utils/formatters';
 
-export default function EmiCalculator() {
-  const [loanAmount, setLoanAmount] = useState(1000000); // ₹10 Lakh
-  const [loanTenure, setLoanTenure] = useState(5);        // 5 Years
-  const [interestRate, setInterestRate] = useState(8.5);   // 8.5%
+export default function EmiCalculator({ onOpenSaved }) {
+  const [loanAmount, setLoanAmount] = useState(() => readQueryNumber('loan', 1000000, 50000, 100000000));
+  const [loanTenure, setLoanTenure] = useState(() => readQueryNumber('yrs', 10, 1, 35));
+  const [interestRate, setInterestRate] = useState(() => readQueryNumber('r', 8.5, 4, 25));
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [openFaq, setOpenFaq] = useState(true);
@@ -339,6 +341,19 @@ export default function EmiCalculator() {
               </div>
             </div>
           </div>
+
+          <ShareResultBar
+            tabId="emi"
+            calculatorName="Loan EMI Calculator"
+            queryParams={{ loan: loanAmount, yrs: loanTenure, r: interestRate }}
+            whatsappText={`Loan EMI Plan: ${formatCompactINR(loanAmount)} for ${loanTenure} yrs @ ${interestRate}% p.a. → Monthly EMI: ${formatINR(monthlyEmi)}/mo (Total Interest: ${formatCompactINR(totalInterest)}).`}
+            scenarioData={{
+              inputsSummary: `${formatCompactINR(loanAmount)} · ${loanTenure}Y · ${interestRate}%`,
+              investedText: `${formatCompactINR(totalInterest)} int.`,
+              resultText: `${formatINR(monthlyEmi)}/mo`,
+            }}
+            onOpenSaved={onOpenSaved}
+          />
         </div>
       </div>
 

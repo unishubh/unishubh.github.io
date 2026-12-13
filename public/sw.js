@@ -4,18 +4,25 @@
  * Provides robust offline support, instant app launching, and asset caching.
  */
 
-const CACHE_NAME = 'mf-calc-shell-v1.1.0';
-const DYNAMIC_CACHE_NAME = 'mf-calc-dynamic-v1.1.0';
+const CACHE_NAME = 'mf-calc-shell-v1.2.0';
+const DYNAMIC_CACHE_NAME = 'mf-calc-dynamic-v1.2.0';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './stepup.html',
+  './swp.html',
+  './elss.html',
+  './xirr.html',
+  './compare.html',
+  './quiz.html',
   './delay.html',
   './wealth.html',
   './lumpsum.html',
   './emi.html',
   './hv.html',
+  './aboutus.html',
+  './contactus.html',
   './manifest.webmanifest',
   './manifest.json',
   './icons/icon-192.png',

@@ -11,12 +11,12 @@ export const SEO_CONFIG = {
     canonical: `${SITE_URL}/`,
     title: 'Mutual Fund Calculator & SIP Return Calculator | MutualFund Calculators',
     description:
-      'Free Mutual Fund Calculator & SIP Return Calculator. Estimate monthly SIP maturity value, compounding wealth gains, rupee-cost averaging, and 5–20 year projections.',
+      'Free Mutual Fund Calculator & SIP Return Calculator. Estimate monthly SIP maturity value, inflation-adjusted wealth, step-up boosts, and 5–20 year projections.',
     keywords:
-      'Mutual Fund Calculator, SIP Calculator, Mutual Fund SIP Return Calculator, Systematic Investment Plan, Compound Interest Calculator, Equity Mutual Funds, Wealth Growth',
+      'Mutual Fund Calculator, SIP Calculator, Mutual Fund SIP Return Calculator, Systematic Investment Plan, Compound Interest Calculator, Equity Mutual Funds',
     ogTitle: 'Mutual Fund Calculator & SIP Return Simulator | MutualFund Calculators',
     ogDescription:
-      'Calculate mutual fund SIP returns, total invested amount, and compounding wealth growth with interactive charts and year-by-year milestones.',
+      'Calculate mutual fund SIP returns, inflation-adjusted purchasing power, and compounding wealth growth with interactive charts.',
     appName: 'Mutual Fund & SIP Calculator',
     faqs: [
       {
@@ -76,6 +76,148 @@ export const SEO_CONFIG = {
       {
         q: 'Can I modify or stop the step-up instruction later?',
         a: 'Yes. Most AMCs and investment platforms let you pause, edit, or cancel an active SIP top-up mandate online if your income or financial priorities change.',
+      },
+    ],
+  },
+  swp: {
+    id: 'swp',
+    file: 'swp.html',
+    href: 'swp.html',
+    navLabel: 'SWP Withdrawal Calculator',
+    canonical: `${SITE_URL}/swp.html`,
+    title: 'SWP Calculator – Mutual Fund Systematic Withdrawal Plan | MutualFund Calculators',
+    description:
+      'Calculate monthly retirement income and remaining corpus using our Mutual Fund SWP Calculator with optional annual inflation-adjusted withdrawals.',
+    keywords:
+      'SWP Calculator, Systematic Withdrawal Plan Calculator, Mutual Fund Monthly Income Calculator, Retirement Withdrawal Planner',
+    ogTitle: 'SWP Calculator – Mutual Fund Systematic Withdrawal Plan',
+    ogDescription:
+      'Simulate monthly pension withdrawals from your mutual fund corpus and check how long your wealth lasts.',
+    appName: 'Mutual Fund SWP Calculator',
+    faqs: [
+      {
+        q: 'What is an SWP (Systematic Withdrawal Plan) in mutual funds?',
+        a: 'An SWP allows you to withdraw a fixed amount from your mutual fund investment at regular intervals (typically monthly), while the remaining capital stays invested and continues earning returns.',
+      },
+      {
+        q: 'What is a safe monthly withdrawal rate for retirement SWP?',
+        a: 'Financial planners often reference a 4% to 6% annual withdrawal rate (roughly ₹33,000 to ₹50,000/month per ₹1 Crore corpus) to help your corpus survive market cycles and inflation over 20–30 years.',
+      },
+      {
+        q: 'Is SWP more tax-efficient than Fixed Deposit interest?',
+        a: 'Often yes. In an SWP, only the capital gain portion of each monthly redemption is taxed (rather than the entire withdrawal), whereas FD interest is taxed fully every year at your income slab rate.',
+      },
+    ],
+  },
+  elss: {
+    id: 'elss',
+    file: 'elss.html',
+    href: 'elss.html',
+    navLabel: 'ELSS 80C Tax Saver',
+    canonical: `${SITE_URL}/elss.html`,
+    title: 'ELSS Calculator – Section 80C Mutual Fund Tax Saver | MutualFund Calculators',
+    description:
+      'Calculate Section 80C income tax savings with ELSS mutual funds and compare 3-year lock-in ELSS returns against PPF and 5-year Tax-Saver FDs.',
+    keywords:
+      'ELSS Calculator, Section 80C Tax Saver Calculator, ELSS vs PPF Calculator, Mutual Fund Tax Saving Calculator',
+    ogTitle: 'ELSS Tax Saver Calculator – Section 80C Mutual Fund Planner',
+    ogDescription:
+      'Estimate annual Section 80C tax savings and compare long-term post-tax ELSS returns against PPF and FDs.',
+    appName: 'ELSS Section 80C Tax Saver Calculator',
+    faqs: [
+      {
+        q: 'How much tax can I save with ELSS Mutual Funds under Section 80C?',
+        a: 'Under the Old Tax Regime, investments up to ₹1,50,000 per financial year in ELSS mutual funds qualify for Section 80C deduction—saving up to ₹46,800/year in taxes (including 4% cess) for investors in the 30% tax bracket.',
+      },
+      {
+        q: 'How does the 3-year ELSS lock-in work for SIP investments?',
+        a: 'ELSS has the shortest lock-in among 80C options (3 years). Each monthly SIP installment has its own 3-year lock-in period from its respective allotment date.',
+      },
+      {
+        q: 'Are ELSS returns completely tax-free on redemption?',
+        a: 'No. Like other equity mutual funds, ELSS gains exceeding the ₹1.25 Lakh annual exemption limit are subject to 12.5% Long-Term Capital Gains (LTCG) tax upon redemption.',
+      },
+    ],
+  },
+  xirr: {
+    id: 'xirr',
+    file: 'xirr.html',
+    href: 'xirr.html',
+    navLabel: 'XIRR & CAGR Calculator',
+    canonical: `${SITE_URL}/xirr.html`,
+    title: 'Mutual Fund XIRR & CAGR Calculator – Actual Return Analyzer | MutualFund Calculators',
+    description:
+      'Calculate true annualized returns on your mutual funds using CAGR (single lumpsum) or XIRR (multiple SIP & irregular cashflow dates).',
+    keywords:
+      'XIRR Calculator, Mutual Fund CAGR Calculator, SIP Return Rate Calculator, Portfolio XIRR Calculator',
+    ogTitle: 'Mutual Fund XIRR & CAGR Calculator',
+    ogDescription:
+      'Find your exact annualized mutual fund return across irregular SIPs, top-ups, and redemptions using XIRR or CAGR.',
+    appName: 'Mutual Fund XIRR & CAGR Calculator',
+    faqs: [
+      {
+        q: 'What is the difference between CAGR and XIRR in mutual funds?',
+        a: 'CAGR measures the annualized growth rate between a single starting investment and ending value. XIRR (Extended Internal Rate of Return) calculates the true annualized return when you make multiple investments or withdrawals on different dates, such as SIPs.',
+      },
+      {
+        q: 'Why do I enter investments as negative numbers in XIRR?',
+        a: 'XIRR follows cash-flow sign conventions: money leaving your bank account (investments/SIPs) is negative, and money coming back or current portfolio value is positive.',
+      },
+      {
+        q: 'What is considered a good XIRR for equity mutual funds?',
+        a: 'Over 5+ years, beating your benchmark index (such as Nifty 50 or Nifty 500 TRI) and delivering 11%–15% XIRR is generally considered strong performance for diversified equity portfolios.',
+      },
+    ],
+  },
+  compare: {
+    id: 'compare',
+    file: 'compare.html',
+    href: 'compare.html',
+    navLabel: 'SIP vs FD vs PPF',
+    canonical: `${SITE_URL}/compare.html`,
+    title: 'SIP vs FD vs PPF Calculator – Post-Tax Wealth Comparison | MutualFund Calculators',
+    description:
+      'Compare post-tax and inflation-adjusted returns between Mutual Fund SIPs, PPF, and Bank FDs / RDs across 10%, 20%, and 30% income tax slabs.',
+    keywords:
+      'SIP vs FD Calculator, Mutual Fund vs PPF Calculator, Post Tax Return Comparison India, SIP vs RD Calculator',
+    ogTitle: 'SIP vs FD vs PPF Calculator – Post-Tax & Inflation Comparison',
+    ogDescription:
+      'See the real post-tax wealth difference between Equity Mutual Fund SIPs, PPF, and Bank FDs over 5–20 years.',
+    appName: 'SIP vs FD vs PPF Post-Tax Comparison Calculator',
+    faqs: [
+      {
+        q: 'Why does Mutual Fund SIP often beat Bank FD post-tax over 10+ years?',
+        a: 'Bank FD interest is taxed every year at your slab rate (up to 30%+), whereas equity mutual fund gains are only taxed upon redemption at lower LTCG rates, allowing pre-tax compounding to work uninterrupted.',
+      },
+      {
+        q: 'When should I still choose FD or PPF over Mutual Fund SIP?',
+        a: 'Use Bank FDs or liquid funds for short-term goals (<3 years) and emergency funds where capital safety matters most, and PPF for guaranteed tax-free debt allocation.',
+      },
+    ],
+  },
+  quiz: {
+    id: 'quiz',
+    file: 'quiz.html',
+    href: 'quiz.html',
+    navLabel: 'Portfolio Health Quiz',
+    canonical: `${SITE_URL}/quiz.html`,
+    title: 'Portfolio Health Score & Asset Allocation Quiz | MutualFund Calculators',
+    description:
+      'Check your Portfolio Health Score in 2 minutes. Get an illustrative Equity, Debt & Gold allocation split and recommended monthly SIP plan.',
+    keywords:
+      'Portfolio Health Score, Mutual Fund Asset Allocation Calculator, Risk Profile Quiz India, SIP Planner Quiz',
+    ogTitle: 'Portfolio Health Score & Asset Allocation Quiz',
+    ogDescription:
+      'Evaluate your savings rate, emergency protection, and ideal Equity/Debt/Gold mutual fund allocation in 2 minutes.',
+    appName: 'Portfolio Health Score & Asset Allocation Quiz',
+    faqs: [
+      {
+        q: 'How is the Portfolio Health Score calculated?',
+        a: 'It evaluates four pillars: your monthly savings rate relative to income, emergency fund readiness, term life protection, and alignment between age horizon and risk allocation.',
+      },
+      {
+        q: 'Is the recommended Equity/Debt/Gold split personalized financial advice?',
+        a: 'No, it is an educational asset-allocation illustration based on common financial planning thumb rules. Always tailor fund choices to your exact goals and risk tolerance.',
       },
     ],
   },
@@ -229,6 +371,82 @@ export const SEO_CONFIG = {
       },
     ],
   },
+  about: {
+    id: 'about',
+    isInfoPage: true,
+    file: 'aboutus.html',
+    href: 'aboutus.html',
+    navLabel: 'About Us',
+    canonical: `${SITE_URL}/aboutus.html`,
+    title: 'About Us & Methodology | MutualFund Calculators',
+    description: 'Learn about MutualFund Calculators (Niveshala / Prosperity Junction), our financial education mission, and calculation formulas.',
+    keywords: 'About MutualFund Calculators, Niveshala, Prosperity Junction, Financial Calculator Methodology',
+    ogTitle: 'About Us | MutualFund Calculators',
+    ogDescription: 'Transparent mutual fund calculation methodology and financial literacy initiative.',
+    appName: 'About MutualFund Calculators',
+    faqs: [],
+  },
+  contact: {
+    id: 'contact',
+    isInfoPage: true,
+    file: 'contactus.html',
+    href: 'contactus.html',
+    navLabel: 'Contact Us',
+    canonical: `${SITE_URL}/contactus.html`,
+    title: 'Contact Us | MutualFund Calculators',
+    description: 'Contact MutualFund Calculators for support, calculator feedback, or financial planning inquiries.',
+    keywords: 'Contact MutualFund Calculators, Financial Calculator Support',
+    ogTitle: 'Contact Us | MutualFund Calculators',
+    ogDescription: 'Get in touch with MutualFund Calculators.',
+    appName: 'Contact MutualFund Calculators',
+    faqs: [],
+  },
+  privacy: {
+    id: 'privacy',
+    isInfoPage: true,
+    file: 'privacy-policy.html',
+    href: 'privacy-policy.html',
+    navLabel: 'Privacy Policy',
+    canonical: `${SITE_URL}/privacy-policy.html`,
+    title: 'Privacy Policy | MutualFund Calculators',
+    description: 'Privacy policy explaining local browser calculations and data handling on mutualfundcalculators.com.',
+    keywords: 'Privacy Policy, MutualFund Calculators',
+    ogTitle: 'Privacy Policy | MutualFund Calculators',
+    ogDescription: 'How MutualFund Calculators protects your privacy.',
+    appName: 'Privacy Policy',
+    faqs: [],
+  },
+  terms: {
+    id: 'terms',
+    isInfoPage: true,
+    file: 'terms-and-conditions.html',
+    href: 'terms-and-conditions.html',
+    navLabel: 'Terms & Conditions',
+    canonical: `${SITE_URL}/terms-and-conditions.html`,
+    title: 'Terms & Conditions | MutualFund Calculators',
+    description: 'Terms and conditions governing the use of MutualFund Calculators.',
+    keywords: 'Terms and Conditions, MutualFund Calculators',
+    ogTitle: 'Terms & Conditions | MutualFund Calculators',
+    ogDescription: 'Usage terms for mutualfundcalculators.com.',
+    appName: 'Terms & Conditions',
+    faqs: [],
+  },
+  disclaimer: {
+    id: 'disclaimer',
+    isInfoPage: true,
+    file: 'disclaimer-page.html',
+    href: 'disclaimer-page.html',
+    navLabel: 'Disclaimer',
+    canonical: `${SITE_URL}/disclaimer-page.html`,
+    title: 'Disclaimer | MutualFund Calculators',
+    description: 'Regulatory and market-risk disclaimer for MutualFund Calculators.',
+    keywords: 'Mutual Fund Disclaimer, Market Risk Notice',
+    ogTitle: 'Disclaimer | MutualFund Calculators',
+    ogDescription: 'Market risk and educational estimation disclaimer.',
+    appName: 'Disclaimer',
+    faqs: [],
+  },
 };
 
 export const SEO_ROUTES = Object.values(SEO_CONFIG);
+export const CALCULATOR_ROUTES = SEO_ROUTES.filter((r) => !r.isInfoPage);

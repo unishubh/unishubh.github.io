@@ -15,12 +15,38 @@ export default function Footer({ setActiveTab }) {
     }
   };
 
+  const mutualFundLinks = [
+    { id: 'sip', label: 'Mutual Fund & SIP Calculator', href: './' },
+    { id: 'stepup', label: 'SIP Step-Up Calculator', href: 'stepup.html' },
+    { id: 'lumpsum', label: 'Lump Sum Calculator', href: 'lumpsum.html' },
+    { id: 'swp', label: 'SWP Withdrawal Calculator', href: 'swp.html' },
+    { id: 'wealth', label: 'Wealth Goal Planner', href: 'wealth.html' },
+    { id: 'delay', label: 'SIP Delay Calculator', href: 'delay.html' },
+  ];
+
+  const planningLinks = [
+    { id: 'elss', label: 'ELSS 80C Tax Saver', href: 'elss.html' },
+    { id: 'xirr', label: 'XIRR & CAGR Calculator', href: 'xirr.html' },
+    { id: 'compare', label: 'SIP vs FD vs PPF', href: 'compare.html' },
+    { id: 'quiz', label: 'Portfolio Health Quiz', href: 'quiz.html' },
+    { id: 'emi', label: 'Loan EMI Calculator', href: 'emi.html' },
+    { id: 'insurance', label: 'Term Insurance (HLV)', href: 'hv.html' },
+  ];
+
+  const infoLinks = [
+    { id: 'about', label: 'About Us & Methodology', href: 'aboutus.html' },
+    { id: 'contact', label: 'Contact Us', href: 'contactus.html' },
+    { id: 'disclaimer', label: 'Disclaimer', href: 'disclaimer-page.html' },
+    { id: 'terms', label: 'Terms & Conditions', href: 'terms-and-conditions.html' },
+    { id: 'privacy', label: 'Privacy Policy', href: 'privacy-policy.html' },
+  ];
+
   return (
-    <footer className="mt-16 bg-white border-t border-slate-200/80 text-slate-600">
+    <footer className="no-print mt-16 bg-white border-t border-slate-200/80 text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
           {/* Brand info */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="space-y-3">
             <div className="flex items-center space-x-2.5">
               <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center text-white">
                 <TrendingUp className="w-4 h-4 text-emerald-400" />
@@ -29,110 +55,68 @@ export default function Footer({ setActiveTab }) {
                 MutualFund <span className="text-emerald-600">Calculators</span>
               </span>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
-              Empowering investors with real-time, transparent financial calculators to simulate SIPs, retirement wealth, lumpsum investments, and loan EMIs.
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Empowering retail investors with transparent, offline-ready mutual fund SIP, SWP, ELSS, XIRR, goal planning, and EMI calculators.
             </p>
           </div>
 
-          {/* Quick Calculator Links */}
+          {/* Mutual Fund Calculators */}
           <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Calculators</h4>
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
+              Mutual Fund Calculators
+            </h4>
             <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="./"
-                  onClick={(e) => handleLink(e, 'sip', './')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  SIP Calculator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="stepup.html"
-                  onClick={(e) => handleLink(e, 'stepup', 'stepup.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  SIP Step-Up Calculator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="delay.html"
-                  onClick={(e) => handleLink(e, 'delay', 'delay.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  SIP Delay Calculator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="wealth.html"
-                  onClick={(e) => handleLink(e, 'wealth', 'wealth.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  Wealth Goal Planner
-                </a>
-              </li>
-              <li>
-                <a
-                  href="lumpsum.html"
-                  onClick={(e) => handleLink(e, 'lumpsum', 'lumpsum.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  Lump Sum Calculator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="emi.html"
-                  onClick={(e) => handleLink(e, 'emi', 'emi.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  Loan EMI Calculator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="hv.html"
-                  onClick={(e) => handleLink(e, 'insurance', 'hv.html')}
-                  className="hover:text-emerald-600 transition-colors"
-                >
-                  Human Life Insurance
-                </a>
-              </li>
+              {mutualFundLinks.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLink(e, item.id, item.href)}
+                    className="hover:text-emerald-600 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tax, Returns & Planning */}
+          <div>
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
+              Tax, Returns &amp; Planning
+            </h4>
+            <ul className="space-y-2 text-xs">
+              {planningLinks.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLink(e, item.id, item.href)}
+                    className="hover:text-emerald-600 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Legal / Institutional */}
           <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">About & Info</h4>
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
+              About &amp; Legal
+            </h4>
             <ul className="space-y-2 text-xs">
-              <li>
-                <a href="aboutus.html" className="hover:text-slate-900 transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="contactus.html" className="hover:text-slate-900 transition-colors">
-                  Contact Us
-                </a>
-              </li>
-              <li>
-                <a href="disclaimer-page.html" className="hover:text-slate-900 transition-colors">
-                  Disclaimer
-                </a>
-              </li>
-              <li>
-                <a href="terms-and-conditions.html" className="hover:text-slate-900 transition-colors">
-                  Terms & Conditions
-                </a>
-              </li>
-              <li>
-                <a href="privacy-policy.html" className="hover:text-slate-900 transition-colors">
-                  Privacy Policy
-                </a>
-              </li>
+              {infoLinks.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLink(e, item.id, item.href)}
+                    className="hover:text-slate-900 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -147,8 +131,20 @@ export default function Footer({ setActiveTab }) {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 pt-2">
-            <span>© {currentYear} MutualFund Calculators. All rights reserved.</span>
-            <span className="text-[11px] mt-1 sm:mt-0">Crafted with modern React & Tailwind CSS</span>
+            <span>© {currentYear} MutualFund Calculators (Niveshala / Prosperity Junction). All rights reserved.</span>
+            <span className="text-[11px] mt-1 sm:mt-0">Instant Offline PWA · Zero Signup Required</span>
+          </div>
+
+          <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
+            Powered by{' '}
+            <a
+              href="https://www.smartscribs.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-700 hover:text-emerald-800 underline"
+            >
+              smartscribs
+            </a>
           </div>
         </div>
       </div>

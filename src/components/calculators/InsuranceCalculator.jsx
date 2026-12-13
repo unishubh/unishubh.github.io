@@ -4,12 +4,14 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
 import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import ShareResultBar from '../ShareResultBar';
+import { readQueryNumber } from '../../utils/formatters';
 
-export default function InsuranceCalculator() {
-  const [monthlyExpense, setMonthlyExpense] = useState(30000); // ₹30,000
-  const [currentAge, setCurrentAge] = useState(28);            // 28 Yrs
-  const [retirementAge, setRetirementAge] = useState(60);      // 60 Yrs
-  const [inflationRate, setInflationRate] = useState(6);       // 6%
+export default function InsuranceCalculator({ onOpenSaved }) {
+  const [monthlyExpense, setMonthlyExpense] = useState(() => readQueryNumber('exp', 30000, 5000, 1000000));
+  const [currentAge, setCurrentAge] = useState(() => readQueryNumber('age', 28, 18, 60));
+  const [retirementAge, setRetirementAge] = useState(() => readQueryNumber('ret', 60, 40, 75));
+  const [inflationRate, setInflationRate] = useState(() => readQueryNumber('inf', 6, 2, 12));
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [openFaq, setOpenFaq] = useState(true);
@@ -376,6 +378,19 @@ export default function InsuranceCalculator() {
               </div>
             </div>
           </div>
+
+          <ShareResultBar
+            tabId="insurance"
+            calculatorName="Term Cover (HLV)"
+            queryParams={{ exp: monthlyExpense, age: currentAge, ret: retirementAge, inf: inflationRate }}
+            whatsappText={`My Term Life Cover (HLV): Household expense ${formatINR(monthlyExpense)}/mo (Age ${currentAge}→${retirementAge}, ${inflationRate}% inflation) → Recommended Cover: ${formatCompactINR(inflatedCover)}.`}
+            scenarioData={{
+              inputsSummary: `${formatINR(monthlyExpense)}/mo · Age ${currentAge}→${retirementAge}`,
+              investedText: formatCompactINR(nominalCover),
+              resultText: `${formatCompactINR(inflatedCover)} cover`,
+            }}
+            onOpenSaved={onOpenSaved}
+          />
         </div>
       </div>
 

@@ -23,20 +23,24 @@ export function buildStructuredDataGraph(tabId) {
       inLanguage: 'en-IN',
     },
     {
-      '@type': 'WebApplication',
-      '@id': `${page.canonical}#webapp`,
+      '@type': page.isInfoPage ? 'WebPage' : 'WebApplication',
+      '@id': `${page.canonical}#${page.isInfoPage ? 'webpage' : 'webapp'}`,
       name: page.appName,
       url: page.canonical,
       description: page.description,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'All',
-      browserRequirements: 'Requires JavaScript',
-      image: DEFAULT_OG_IMAGE,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'INR',
-      },
+      ...(page.isInfoPage
+        ? {}
+        : {
+            applicationCategory: 'FinanceApplication',
+            operatingSystem: 'All',
+            browserRequirements: 'Requires JavaScript',
+            image: DEFAULT_OG_IMAGE,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+          }),
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {

@@ -13,13 +13,13 @@
   }
 }
 
-/* Custom range slider styling */
+/* Custom range slider styling with comfortable 44px-friendly touch targets on mobile */
 input[type="range"] {
   @apply appearance-none w-full h-2 rounded-lg bg-slate-200 cursor-pointer outline-none transition-all;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  @apply appearance-none w-5 h-5 rounded-full bg-white border-2 border-emerald-500 shadow-md cursor-pointer transition-transform duration-150 ease-out;
+  @apply appearance-none w-6 h-6 sm:w-5 sm:h-5 rounded-full bg-white border-2 border-emerald-500 shadow-md cursor-pointer transition-transform duration-150 ease-out;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
@@ -31,7 +31,7 @@ input[type="range"]::-webkit-slider-thumb:active {
 }
 
 input[type="range"]::-moz-range-thumb {
-  @apply appearance-none w-5 h-5 rounded-full bg-white border-2 border-emerald-500 shadow-md cursor-pointer transition-transform duration-150 ease-out;
+  @apply appearance-none w-6 h-6 sm:w-5 sm:h-5 rounded-full bg-white border-2 border-emerald-500 shadow-md cursor-pointer transition-transform duration-150 ease-out;
 }
 
 input[type="range"]::-moz-range-thumb:hover {
@@ -55,4 +55,27 @@ input[type="number"] {
 
 .fintech-card-hover {
   @apply hover:border-slate-300 hover:shadow-md;
+}
+
+/* Clean Print / PDF Export Layout */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  header,
+  footer,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  .fintech-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  .print-only-header {
+    display: block !important;
+  }
 }

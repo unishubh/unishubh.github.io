@@ -4,11 +4,13 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
 import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import ShareResultBar from '../ShareResultBar';
+import { readQueryNumber } from '../../utils/formatters';
 
-export default function WealthCalculator() {
-  const [targetWealth, setTargetWealth] = useState(1000000); // ₹10 Lakh
-  const [tenureYears, setTenureYears] = useState(5);         // 5 Years
-  const [expectedRate, setExpectedRate] = useState(12);       // 12%
+export default function WealthCalculator({ onOpenSaved }) {
+  const [targetWealth, setTargetWealth] = useState(() => readQueryNumber('goal', 1000000, 100000, 500000000));
+  const [tenureYears, setTenureYears] = useState(() => readQueryNumber('yrs', 10, 1, 40));
+  const [expectedRate, setExpectedRate] = useState(() => readQueryNumber('r', 12, 1, 30));
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [openFaq, setOpenFaq] = useState(true);
@@ -335,6 +337,19 @@ export default function WealthCalculator() {
               </div>
             </div>
           </div>
+
+          <ShareResultBar
+            tabId="wealth"
+            calculatorName="Wealth Goal SIP"
+            queryParams={{ goal: targetWealth, yrs: tenureYears, r: expectedRate }}
+            whatsappText={`My Wealth Goal Plan: To build ${formatCompactINR(targetWealth)} in ${tenureYears} yrs @ ${expectedRate}% p.a., required monthly SIP = ${formatINR(requiredSip)}/mo.`}
+            scenarioData={{
+              inputsSummary: `Target ${formatCompactINR(targetWealth)} · ${tenureYears}Y · ${expectedRate}%`,
+              investedText: formatCompactINR(totalInvested),
+              resultText: `${formatINR(requiredSip)}/mo`,
+            }}
+            onOpenSaved={onOpenSaved}
+          />
         </div>
       </div>
 

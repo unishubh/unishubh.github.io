@@ -4,12 +4,14 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import LeadCaptureModal from '../LeadCaptureModal';
 import LeadCtaBanner from '../LeadCtaBanner';
 import CalculatorSeoGuide from '../CalculatorSeoGuide';
+import ShareResultBar from '../ShareResultBar';
+import { readQueryNumber } from '../../utils/formatters';
 
-export default function SipDelayCalculator() {
-  const [monthlyInvestment, setMonthlyInvestment] = useState(2000);
-  const [investmentPeriod, setInvestmentPeriod] = useState(5);
-  const [expectedReturnRate, setExpectedReturnRate] = useState(12);
-  const [delayMonths, setDelayMonths] = useState(6);
+export default function SipDelayCalculator({ onOpenSaved }) {
+  const [monthlyInvestment, setMonthlyInvestment] = useState(() => readQueryNumber('sip', 5000, 500, 1000000));
+  const [investmentPeriod, setInvestmentPeriod] = useState(() => readQueryNumber('yrs', 10, 2, 40));
+  const [expectedReturnRate, setExpectedReturnRate] = useState(() => readQueryNumber('r', 12, 1, 30));
+  const [delayMonths, setDelayMonths] = useState(() => readQueryNumber('d', 12, 1, 120));
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [openFaq, setOpenFaq] = useState(true);
@@ -388,6 +390,19 @@ export default function SipDelayCalculator() {
               </div>
             </div>
           </div>
+
+          <ShareResultBar
+            tabId="delay"
+            calculatorName="SIP Delay Cost"
+            queryParams={{ sip: monthlyInvestment, yrs: investmentPeriod, r: expectedReturnRate, d: delayMonths }}
+            whatsappText={`Cost of Delaying SIP: Delaying a ${formatINR(monthlyInvestment)}/mo SIP (${investmentPeriod} yrs @ ${expectedReturnRate}%) by ${delayMonths} months loses ${formatCompactINR(costOfDelay)} in compounding wealth!`}
+            scenarioData={{
+              inputsSummary: `${formatCompactINR(monthlyInvestment)}/mo · ${investmentPeriod}Y · ${delayMonths}mo delay`,
+              investedText: formatCompactINR(valueWithoutDelay),
+              resultText: `-${formatCompactINR(costOfDelay)} lost`,
+            }}
+            onOpenSaved={onOpenSaved}
+          />
         </div>
       </div>
 
